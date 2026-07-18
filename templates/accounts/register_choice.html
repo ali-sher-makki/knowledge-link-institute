@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Register | Knowledge Link Institute{% endblock %}
+{% block content %}
+<section class="kli-page-header">
+  <div class="container text-center">
+    <h1 class="kli-hero-title kli-fade-up" style="font-size: 2.4rem;">Join Knowledge Link Institute</h1>
+    <div class="kli-divider kli-fade-up" style="animation-delay: 0.1s;"></div>
+    <p class="kli-hero-sub kli-fade-up" style="animation-delay: 0.15s;">Tell us who you are so we can build the right profile for you.</p>
+  </div>
+</section>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <a href="{% url 'accounts:register_student' %}" class="text-decoration-none">
+          <div class="kli-role-card kli-fade-up">
+            <div class="kli-icon-circle mx-auto mb-3"><i class="bi bi-mortarboard"></i></div>
+            <h4 class="mb-2">I am a Student</h4>
+            <p class="text-muted mb-0">Find teachers, build your profile, and start learning.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{% url 'accounts:register_teacher' %}" class="text-decoration-none">
+          <div class="kli-role-card kli-fade-up" style="animation-delay: 0.1s;">
+            <div class="kli-icon-circle mx-auto mb-3"><i class="bi bi-easel"></i></div>
+            <h4 class="mb-2">I am a Teacher</h4>
+            <p class="text-muted mb-0">Showcase your expertise and connect with students.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{% url 'accounts:register_basic' %}" class="text-decoration-none">
+          <div class="kli-role-card kli-fade-up" style="animation-delay: 0.2s;">
+            <div class="kli-icon-circle mx-auto mb-3"><i class="bi bi-person"></i></div>
+            <h4 class="mb-2">Basic User</h4>
+            <p class="text-muted mb-0">Create an account to explore courses, teachers, and more.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

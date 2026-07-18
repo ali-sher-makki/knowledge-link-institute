@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home | Knowledge Link Institute{% endblock %}
+{% block content %}
+
+<section class="kli-hero">
+  <div class="container text-center">
+    <h1 class="kli-hero-title kli-fade-up">Excellence in Education</h1>
+    <div class="kli-divider kli-fade-up" style="animation-delay: 0.1s;"></div>
+    <p class="kli-hero-sub kli-fade-up" style="animation-delay: 0.15s;">Knowledge Link Institute connects dedicated teachers with ambitious students on one trusted platform.</p>
+    <div class="mt-4 kli-fade-up" style="animation-delay: 0.25s;">
+      <a href="{% url 'accounts:register_choice' %}" class="btn kli-btn-gold btn-lg me-2">Get started</a>
+      <a href="{% url 'core:about' %}" class="btn kli-btn-outline btn-lg">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="py-5">
+  <div class="container">
+    <h2 class="kli-section-title text-center mb-5">How Knowledge Link works</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="kli-card text-center h-100 kli-fade-up">
+          <div class="kli-icon-circle mx-auto mb-3"><i class="bi bi-pencil-square"></i></div>
+          <h5>1. Register</h5>
+          <p class="text-muted mb-0">Sign up as a student or teacher and build a complete profile.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="kli-card text-center h-100 kli-fade-up" style="animation-delay: 0.1s;">
+          <div class="kli-icon-circle mx-auto mb-3"><i class="bi bi-people"></i></div>
+          <h5>2. Connect</h5>
+          <p class="text-muted mb-0">Browse verified teacher and student profiles across subjects.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="kli-card text-center h-100 kli-fade-up" style="animation-delay: 0.2s;">
+          <div class="kli-icon-circle mx-auto mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5>3. Grow</h5>
+          <p class="text-muted mb-0">Learn, teach, and track progress from your personal dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if featured_teachers %}
+<section class="py-5" style="background: #ffffff;">
+  <div class="container">
+    <h2 class="kli-section-title text-center mb-2">Meet our teachers</h2>
+    <p class="text-muted text-center mb-5">A few of the educators already on Knowledge Link Institute.</p>
+    <div class="row g-4">
+      {% for teacher in featured_teachers %}
+        <div class="col-md-4">
+          <div class="kli-card h-100">
+            <div class="d-flex align-items-center mb-3">
+              {% if teacher.user.profile_picture %}
+                <div class="me-3" style="width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #d4af37;">
+                  <img src="{{ teacher.user.profile_picture.url }}" alt="{{ teacher.user.get_full_name }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+                </div>
+              {% else %}
+                <div class="kli-avatar-fallback-sm me-3">{{ teacher.user.first_name|first|upper }}{{ teacher.user.last_name|first|upper }}</div>
+              {% endif %}
+              <div>
+                <h5 class="mb-0">{{ teacher.user.get_full_name|default:teacher.user.username }}</h5>
+                <p class="text-muted mb-0 small">{{ teacher.qualification }}</p>
+              </div>
+            </div>
+            <p class="mb-1"><strong>Subjects:</strong> {{ teacher.subjects_taught }}</p>
+            <p class="mb-3"><strong>Experience:</strong> {{ teacher.years_of_experience }} years</p>
+            <a href="{% url 'core:teacher_detail' teacher.pk %}" class="btn kli-btn-outline-navy btn-sm">View profile</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5">
+      <a href="{% url 'core:teacher_directory' %}" class="btn kli-btn-navy btn-lg">View all teachers</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="kli-stats">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3">
+        <div class="kli-stat-number" data-target="500" data-suffix="+">0</div>
+        <div>Students</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kli-stat-number" data-target="80" data-suffix="+">0</div>
+        <div>Teachers</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kli-stat-number" data-target="30" data-suffix="+">0</div>
+        <div>Subjects</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="kli-stat-number" data-target="95" data-suffix="%">0</div>
+        <div>Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="kli-section-title mb-3">Ready to join Knowledge Link Institute?</h2>
+    <p class="text-muted mb-4">Create your free profile in minutes.</p>
+    <a href="{% url 'accounts:register_student' %}" class="btn kli-btn-navy btn-lg me-2">Register as student</a>
+    <a href="{% url 'accounts:register_teacher' %}" class="btn kli-btn-gold btn-lg">Register as teacher</a>
+  </div>
+</section>
+
+{% endblock %}

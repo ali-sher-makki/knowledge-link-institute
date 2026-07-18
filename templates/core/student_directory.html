@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Find students | Knowledge Link Institute{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <h2 class="kli-section-title mb-4">Find a student</h2>
+    <form method="get" class="row g-2 mb-4">
+      <div class="col-md-8">
+        <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by name, grade, or subject">
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn kli-btn-navy w-100">Search</button>
+      </div>
+    </form>
+    <div class="row g-4">
+      {% for student in students %}
+        <div class="col-md-4">
+          <div class="kli-card h-100">
+            <div class="d-flex align-items-center mb-3">
+              {% if student.user.profile_picture %}
+                <div class="me-3" style="width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid #d4af37;">
+                  <img src="{{ student.user.profile_picture.url }}" alt="{{ student.user.get_full_name }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+                </div>
+              {% else %}
+                <div class="kli-avatar-fallback-sm me-3">{{ student.user.first_name|first|upper }}{{ student.user.last_name|first|upper }}</div>
+              {% endif %}
+              <div>
+                <h5 class="mb-0">{{ student.user.get_full_name|default:student.user.username }}</h5>
+                <p class="text-muted mb-0 small">{{ student.grade_level }}</p>
+              </div>
+            </div>
+            <p class="mb-3"><strong>Interested in:</strong> {{ student.subjects_of_interest }}</p>
+            <a href="{% url 'core:student_detail' student.pk %}" class="btn kli-btn-gold btn-sm">View profile</a>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No students found yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

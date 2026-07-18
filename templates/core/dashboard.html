@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Knowledge Link Institute{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex align-items-center mb-4">
+      {% if user.profile_picture %}
+        <div class="me-3" style="width:130px;height:130px;border-radius:50%;overflow:hidden;flex-shrink:0;border:3px solid #d4af37;">
+          <img src="{{ user.profile_picture.url }}" alt="{{ user.get_full_name }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+      {% else %}
+        <div class="kli-avatar-fallback-lg me-3" style="width:130px;height:130px;font-size:2.2rem;">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</div>
+      {% endif %}
+      <h2 class="kli-section-title mb-0">Welcome, {{ user.get_full_name|default:user.username }}</h2>
+    </div>
+
+    {% if user.role == "STUDENT" %}
+      <div class="kli-card">
+        <h5 class="mb-3"><i class="bi bi-mortarboard me-2"></i>Student profile</h5>
+        <p><strong>Grade / level:</strong> {{ user.student_profile.grade_level }}</p>
+        <p><strong>School:</strong> {{ user.student_profile.school_name|default:"-" }}</p>
+        <p><strong>Subjects of interest:</strong> {{ user.student_profile.subjects_of_interest }}</p>
+        <p><strong>Bio:</strong> {{ user.student_profile.bio|default:"-" }}</p>
+        <a href="{% url 'accounts:edit_profile' %}" class="btn kli-btn-navy btn-sm me-2">Edit profile</a>
+        <a href="{% url 'core:teacher_directory' %}" class="btn kli-btn-gold btn-sm">Find teachers</a>
+      </div>
+    {% elif user.role == "TEACHER" %}
+      <div class="kli-card">
+        <h5 class="mb-3"><i class="bi bi-easel me-2"></i>Teacher profile</h5>
+        <p><strong>Qualification:</strong> {{ user.teacher_profile.qualification }}</p>
+        <p><strong>Subjects taught:</strong> {{ user.teacher_profile.subjects_taught }}</p>
+        <p><strong>Experience:</strong> {{ user.teacher_profile.years_of_experience }} years</p>
+        <p><strong>Department:</strong> {{ user.teacher_profile.department|default:"-" }}</p>
+        <p><strong>Bio:</strong> {{ user.teacher_profile.bio|default:"-" }}</p>
+        <a href="{% url 'accounts:edit_profile' %}" class="btn kli-btn-navy btn-sm me-2">Edit profile</a>
+        <a href="{% url 'core:student_directory' %}" class="btn kli-btn-gold btn-sm">Find students</a>
+      </div>
+    {% elif user.role == "BASIC" %}
+      <div class="kli-card">
+        <h5 class="mb-3"><i class="bi bi-person me-2"></i>Your account</h5>
+        <p><strong>Email:</strong> {{ user.email|default:"-" }}</p>
+        <p><strong>Phone:</strong> {{ user.phone_number|default:"-" }}</p>
+        <a href="{% url 'accounts:edit_profile' %}" class="btn kli-btn-navy btn-sm me-2">Edit profile</a>
+        <a href="{% url 'core:teacher_directory' %}" class="btn kli-btn-gold btn-sm me-2">Browse teachers</a>
+        <a href="{% url 'core:student_directory' %}" class="btn kli-btn-gold btn-sm">Browse students</a>
+      </div>
+    {% endif %}
+
+    <p class="text-muted mt-4">Welcome to Knowledge Link Institute.</p>
+  </div>
+</section>
+{% endblock %}

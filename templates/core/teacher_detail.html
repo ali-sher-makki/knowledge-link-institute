@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ teacher.user.get_full_name }} | Knowledge Link Institute{% endblock %}
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="kli-card" style="max-width: 640px; margin: 0 auto;">
+  {% if teacher.user.profile_picture %}
+    <img src="{{ teacher.user.profile_picture.url }}" alt="{{ teacher.user.get_full_name }}" class="kli-avatar-lg mb-3 d-block mx-auto">
+  {% else %}
+    <div class="kli-avatar-fallback-lg mb-3 mx-auto">{{ teacher.user.first_name|first|upper }}{{ teacher.user.last_name|first|upper }}</div>
+  {% endif %}
+  <h3 class="kli-section-title mb-1">{{ teacher.user.get_full_name|default:teacher.user.username }}</h3>
+      <p class="text-muted mb-3">{{ teacher.qualification }}
+      {% if teacher.avg_rating %}
+      <span class="ms-2 badge bg-warning text-dark"><i class="bi bi-star-fill"></i> {{ teacher.avg_rating|floatformat:1 }}</span>
+      {% endif %}
+      </p>
+      <p><strong>Subjects taught:</strong> {{ teacher.subjects_taught }}</p>
+      <p><strong>Experience:</strong> {{ teacher.years_of_experience }} years</p>
+      <p><strong>Department:</strong> {{ teacher.department|default:"-" }}</p>
+      <p><strong>Bio:</strong> {{ teacher.bio|default:"-" }}</p>
+      <a href="{% url 'core:teacher_directory' %}" class="btn kli-btn-outline-navy btn-sm mt-2">Back to directory</a>
+
+      <hr class="my-4">
+      <h4 class="mb-3">Reviews</h4>
+      {% if reviews %}
+        <div class="mb-4">
+        {% for review in reviews %}
+          <div class="card mb-2">
+            <div class="card-body py-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <strong>{{ review.student.user.get_full_name|default:review.student.user.username }}</strong>
+                <span class="text-warning">{% for i in "12345"|make_list %}{% if forloop.counter <= review.rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}</span>
+              </div>
+              <small class="text-muted d-block mt-1">{{ review.updated_at|date:"M d, Y" }}</small>
+            </div>
+          </div>
+        {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted">No reviews yet.</p>
+      {% endif %}
+
+      {% if request.user.role == "STUDENT" %}
+        <div class="mt-4 p-3 bg-light rounded border">
+          <h5 class="mb-3">{% if user_review %}Edit your rating{% else %}Leave a rating{% endif %}</h5>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="{{ form.rating.id_for_label }}" class="form-label">Rating (1-5)</label>
+              {{ form.rating }}
+            </div>
+            <button type="submit" class="btn kli-btn-gold">Submit Rating</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
