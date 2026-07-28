@@ -266,3 +266,12 @@ h1, h2, h3, .kli-brand {
 .kli-auth-card-v2--wide {
   max-width: 560px;
 }
+
+/* Mobile navbar toggle button — made visible against navy background */
+.navbar-toggler {
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(212, 175, 55, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
