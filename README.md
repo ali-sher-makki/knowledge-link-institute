@@ -2,7 +2,9 @@
 
 A Django-based educational platform that connects students and teachers — built with a clean navy & gold interface, role-based accounts, and searchable directories.
 
-> ⚠️ **Status:** In active development. Not yet publicly launched.
+> ✅ **Status:** Live demo available — actively being expanded.
+> 
+> 🔗 **Live demo:** [alishermakki.pythonanywhere.com](https://alishermakki.pythonanywhere.com)
 
 ---
 
@@ -15,6 +17,21 @@ Knowledge Link Institute is designed to bridge the gap between students and teac
 - **Admins** get real-time notifications when new users register on the platform.
 
 ---
+## Screenshots
+**Home Page**
+<img width="1349" height="630" alt="Home" src="https://github.com/user-attachments/assets/b959b617-acf5-4bc5-87a0-2e40a3bc3dbf" />
+
+**Student / Teacher Directory**
+<img width="1360" height="628" alt="teacher-or-student directory" src="https://github.com/user-attachments/assets/dd21615a-1602-4b15-bb22-fc6c381472be" />
+
+**Login Page**
+<img width="1353" height="628" alt="login" src="https://github.com/user-attachments/assets/d11a4660-78b8-4a08-a0e2-ffea38a23492" />
+
+**register Page (three types of registration Teacher, Student and Basic user)**
+<img width="1347" height="630" alt="register" src="https://github.com/user-attachments/assets/efda27ad-bd95-4cdb-87ee-6511a2947312" />
+
+
+
 
 ## Features
 
@@ -88,10 +105,9 @@ Visit `http://127.0.0.1:8000/` in your browser.
 
 ---
 
-## Project Status
 
-This project is under active development as part of an ongoing build. Planned next steps include:
-- Production deployment configuration
+## Project Status
+This project is under active development. Planned next steps include:
 - Custom domain setup
 - Expanded teacher/student matching features
 
